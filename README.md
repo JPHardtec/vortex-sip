@@ -1,6 +1,6 @@
 # 🚀 Vortex SIP Softphone
 
-![Version](https://img.shields.io/badge/version-v2.9.0-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.9.1-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)%20%7C%20Android-informational.svg)
 ![Edition](https://img.shields.io/badge/edition-FREE%20%2F%20PRO-success.svg)
 ![Author](https://img.shields.io/badge/desenvolvido%20por-Jean%20Palumbo%20%2F%20JPHardtec-blueviolet.svg)
@@ -12,7 +12,6 @@
 ## ⚡ Principais Recursos
 
 - 🎧 **Qualidade de Áudio Cristalina**: Desenvolvido com motor nativo PJSIP em C++, garantindo baixíssima latência e suporte aos principais codecs VoIP (G.711 u-law/a-law, Opus, Speex).
-- ⌨️ **Discagem DTMF por Teclado Físico na URA**: Digite facilmente as opções de menus de atendimento automático (URAs/IVRs) usando o teclado numérico do computador ou notebook com feedback visual em tempo real.
 - ⏸️ **Retenção & Retomada Perfeita (Hold / Unhold)**: Controle nativo de chamadas com re-INVITE SIP e religação imediata das portas de áudio bidirecionais (microfone e alto-falante).
 - 🔄 **Reconexão Manual com 1 Clique**: Botão de reconexão (`🔄`) na barra de status. Se a internet oscilar ou o registro cair, renova o SIP `REGISTER` instantaneamente no PBX.
 - 🔒 **Instância Única Inteligente (Single Instance Lock)**: Impede a abertura de múltiplas instâncias acidentais; clicar no ícone restaura e foca na janela já aberta.
@@ -49,8 +48,8 @@
 Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ### 💻 Windows (10 / 11 - 64 bits)
-* 📦 **[Baixar Vortex SIP v2.9.0 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.0/Vortex-SIP-Pro-Setup-2.9.0.exe)** *(Recomendado — inclui atalhos e auto-update)*
-* 🚀 **[Baixar Vortex SIP v2.9.0 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.0/Vortex-SIP-Pro-2.9.0.exe)** *(Execução direta sem necessidade de instalar)*
+* 📦 **[Baixar Vortex SIP v2.9.1 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.1/Vortex-SIP-Pro-Setup-2.9.1.exe)** *(Recomendado — inclui atalhos e auto-update)*
+* 🚀 **[Baixar Vortex SIP v2.9.1 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.1/Vortex-SIP-Pro-2.9.1.exe)** *(Execução direta sem necessidade de instalar)*
 
 ### 📱 Android
 * 📲 **[Baixar Vortex SIP Mobile (APK v2.7.9)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.7.9/Vortex-SIP-Mobile-v2.7.9.apk)**
@@ -59,22 +58,52 @@ Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ## 📋 Histórico Recente de Versões (Changelog)
 
-### v2.9.0 (Atual)
-* **Suporte Completo ao Teclado Físico na URA**: Possibilidade de digitar números (0 a 9, *, #) diretamente no teclado do computador/notebook (linha superior e teclado numérico lateral / Numpad) durante chamadas ativas ou em menus de URA/IVR.
-* **Feedback Visual Imediato no Teclado Virtual**: Os botões da discadora acendem com feedback de clique ao pressionar as teclas físicas equivalentes.
-* **Proteção de Modais e Buscas**: Bloqueio de envio acidental de DTMF ao digitar nos campos de busca (Contatos, Ramais, Histórico) ou nos formulários de cadastro.
-* **User-Agent SIP Dinâmico**: Identificação automática de versão na inicialização da pilha SIP.
+### v2.9.1 (Atual)
+* **Conferência de Áudio Real Multi-Participantes (Até 5 Pessoas)**:
+  - Implementada ponte de áudio bidirecional nativa no motor PJSIP (`setConferenceCalls`), conectando todos os participantes entre si (`startTransmit` mútuo) para que todos se ouçam e falem normalmente.
+  - **Card Único de Conferência**: interface unificada exibindo todos os participantes em um só cartão, com controles individuais (Espera, Mudo, Remover) e globais (Mudo Todos, Adicionar, Encerrar Tudo), sem exibir a barra de transferência assistida por engano.
+  - **Seleção Múltipla & Rediscagem Rápida**: selecione vários contatos/ramais de uma vez no modal de conferência para ligar simultaneamente; se alguém não atender ou cair, o card mantém o participante com botão **🔄 Rediscar** em 1 clique.
 
-### v2.8.11
-* **Correção Crítica de Digitação/Foco de Teclado**: Substituição completa de caixas de diálogo nativas síncronas por modais assíncronos (`customConfirm`), eliminando o congelamento de foco nos campos de texto após exclusões.
-* **Visualização de Setores Vazios**: Setores recém-criados permanecem visíveis imediatamente na interface mesmo antes de adicionar ramais.
-* **Edição de Ramais e Contatos**: Adicionado botão de edição (lápis) para atualizar colaboradores, ramais e setores diretamente, sem necessidade de apagar e cadastrar novamente.
-* **Integração Inteligente do Histórico**:
-  - Botão `+` para cadastrar chamadas desconhecidas diretamente na agenda de contatos com número pré-preenchido.
-  - Identificação visual automática de ramais internos da empresa com badge azul `Ramal` e botão de edição de ramal.
-* **Contatos Simplificados**: Removido campo desnecessário de Departamento da agenda, mantendo foco ágil em Nome e Número.
-* **Título Oficial Limpo**: Identificação do aplicativo padronizada como `Vortex SIP Desktop - PRO`.
-* **Blindagem de Entrada**: Prevenção estrita de tipo na inicialização do modal de contatos, eliminando o erro de `[object PointerEvent]`.
+### v2.8.9
+* **Correção Crítica: Áudio de Retorno Bidirecional em Chamadas Recebidas**:
+  - Corrigido problema onde a outra ponta não conseguia ouvir a voz quando ligava para o softphone.
+  - O atendimento de chamadas recebidas agora força a conexão imediata do microfone e fone de ouvido à ponte de conferência de mídia do PJSIP tanto no método nativo `answer()` quanto na transição para `CONFIRMED`.
+* **Desconexão Rápida & Ágil**:
+  - Ciclo de monitoramento de chamadas reduzido de 10s para 3s, encerrando chamadas com sinal perdido em ~6 segundos.
+
+### v2.8.8
+* **Fix Crítico: Detecção de Desconexão Remota (BYE Perdido)**:
+  - Corrigido bug onde a chamada permanecia ativa no Vortex SIP quando a outra parte desligava, porque o evento SIP DISCONNECTED não era propagado do motor nativo PJSIP para a interface.
+  - Novo watchdog multi-camada: verificação de existência da chamada no motor nativo (`hasCall`), consulta do estado real da sessão SIP (`getCallInfo`), e monitoramento de pacotes RTP recebidos.
+  - Se os pacotes RTP param de incrementar por 30 segundos (3 ciclos), a chamada é automaticamente encerrada — detecta desconexão mesmo quando o BYE do PBX não chega (NAT/firewall).
+  - Diagnóstico aprimorado no addon C++ com logs detalhados de `onCallState` incluindo `lastReason` e `lastStatusCode`.
+  - Proteção contra race condition no destrutor de `MyCall` (C++) que podia causar deadlock no mutex.
+* **Novas APIs nativas**: `hasCall()` e `getCallInfo()` expostas do motor PJSIP para diagnóstico e controle avançado.
+
+### v2.8.7
+* **Design 100% SVG Corporativo (Zero Emojis)**:
+  - Substituição total de todos os emojis das abas de Ramais, Contatos e Histórico por ícones vetoriais SVG de alta resolução.
+  - Botões de chamada nos ramais e histórico atualizados com ícone de monofone circular verde corporativo.
+  - Ações de exclusão, edição de setores, importação e exportação padronizadas com SVG minimalista e moderno.
+* **Watchdog de Estado e Desconexão Remota**:
+  - Implementação de monitoramento ativo de integridade da chamada conectada via estatísticas RTP nativas (`api.stats`).
+  - Quando a outra parte desliga ou a sessão é encerrada pelo PBX sem emissão pontual de pacote BYE, o discador detecta a ausência da sessão no motor nativo e encerra o card imediatamente.
+  - Eliminação de falsos positivos que derrubavam chamadas normais conectadas.
+
+### v2.8.6
+* **Redesign do Teclado de Ações (Estilo 3CX/Smartphone)**:
+  - Botão principal circular centralizado para ligar com ícone SVG elegante e destaque visual.
+  - Botões laterais estruturados em coluna com ícones em vetor e legendas dedicadas para **Capturar** e **Conf**.
+  - Remoção completa de emojis e padronização da terminologia corporativa ("Puxar" substituído por "Capturar").
+* **Watchdog Anti-Chamada Fantasma**:
+  - Monitoramento contínuo de conectividade e atividade de mídia. Chamadas remotamente finalizadas sem evento ou presas em discagem são limpas automaticamente em segundo plano.
+* **Correção de Duplicação de Contas**:
+  - Deduplicação inteligente no salvamento de credenciais PBX por identificador e combinação `username + domain`.
+* **Desbloqueio de Interface & Toast Notifications**:
+  - Substituição de diálogos nativos bloqueantes por toasts modernos, evitando congelamento de foco no teclado e no botão de apagar.
+  - Suporte ao atalho global `Esc` para liberação imediata de modais.
+* **Discagem Flexível de Telefones com Formatação**:
+  - Sanitização automática ao discar números contendo traços, espaços ou caracteres de formatação (ex: `4123-6530`).
 
 ### v2.8.5
 * **Correção para Clientes ("Não foi possível encontrar o módulo especificado")**: Empacotamento das DLLs do Visual C++ Redistributable (MSVCP140, VCRUNTIME140) localmente na aplicação, eliminando falhas de inicialização em computadores sem o runtime C++ instalado.
