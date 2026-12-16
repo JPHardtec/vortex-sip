@@ -1,6 +1,6 @@
-﻿# 🚀 Vortex SIP Softphone
+# 🚀 Vortex SIP Softphone
 
-![Version](https://img.shields.io/badge/version-v2.9.1-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.9.2-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)%20%7C%20Android-informational.svg)
 ![Edition](https://img.shields.io/badge/edition-FREE%20%2F%20PRO-success.svg)
 ![Author](https://img.shields.io/badge/desenvolvido%20por-Jean%20Palumbo%20%2F%20JPHardtec-blueviolet.svg)
@@ -49,8 +49,8 @@
 Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ### 💻 Windows (10 / 11 - 64 bits)
-* 📦 **[Baixar Vortex SIP v2.9.1 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.1/Vortex-SIP-Pro-Setup-2.9.1.exe)** *(Recomendado — inclui atalhos e auto-update)*
-* 🚀 **[Baixar Vortex SIP v2.9.1 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.1/Vortex-SIP-Pro-2.9.1.exe)** *(Execução direta sem necessidade de instalar)*
+* 📦 **[Baixar Vortex SIP v2.9.2 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.2/Vortex-SIP-Pro-Setup-2.9.2.exe)** *(Recomendado — inclui atalhos e auto-update)*
+* 🚀 **[Baixar Vortex SIP v2.9.2 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.2/Vortex-SIP-Pro-2.9.2.exe)** *(Execução direta sem necessidade de instalar)*
 
 ### 📱 Android
 * 📲 **[Baixar Vortex SIP Mobile (APK v2.7.9)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.7.9/Vortex-SIP-Mobile-v2.7.9.apk)**
@@ -59,7 +59,11 @@ Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ## 📋 Histórico Recente de Versões (Changelog)
 
-### v2.9.1 (Atual)
+### v2.9.2 (Atual)
+* **Correção do Botão Mudo (Mute Real do Microfone)**:
+  - Corrigido o comportamento do botão **Mudo** no motor nativo PJSIP (`addon.cpp`): agora ele silencia exclusivamente o seu microfone (`cap.stopTransmit(audio)`), mantendo o áudio da outra pessoa funcionando normalmente nos seus fones/alto-falante.
+
+### v2.9.1
 * **Conferência de Áudio Real Multi-Participantes (Até 5 Pessoas)**:
   - Implementada ponte de áudio bidirecional nativa no motor PJSIP (`setConferenceCalls`), conectando todos os participantes entre si (`startTransmit` mútuo) para que todos se ouçam e falem normalmente.
   - **Card Único de Conferência**: interface unificada exibindo todos os participantes em um só cartão, com controles individuais (Espera, Mudo, Remover) e globais (Mudo Todos, Adicionar, Encerrar Tudo), sem exibir a barra de transferência assistida por engano.
