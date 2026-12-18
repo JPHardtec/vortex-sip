@@ -1,6 +1,6 @@
 # 🚀 Vortex SIP Softphone
 
-![Version](https://img.shields.io/badge/version-v2.9.2-blue.svg)
+![Version](https://img.shields.io/badge/version-v2.9.3-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)%20%7C%20Android-informational.svg)
 ![Edition](https://img.shields.io/badge/edition-FREE%20%2F%20PRO-success.svg)
 ![Author](https://img.shields.io/badge/desenvolvido%20por-Jean%20Palumbo%20%2F%20JPHardtec-blueviolet.svg)
@@ -49,8 +49,8 @@
 Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ### 💻 Windows (10 / 11 - 64 bits)
-* 📦 **[Baixar Vortex SIP v2.9.2 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.2/Vortex-SIP-Pro-Setup-2.9.2.exe)** *(Recomendado — inclui atalhos e auto-update)*
-* 🚀 **[Baixar Vortex SIP v2.9.2 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.2/Vortex-SIP-Pro-2.9.2.exe)** *(Execução direta sem necessidade de instalar)*
+* 📦 **[Baixar Vortex SIP v2.9.3 (Instalador Setup)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.3/Vortex-SIP-Pro-Setup-2.9.3.exe)** *(Recomendado — inclui atalhos e auto-update)*
+* 🚀 **[Baixar Vortex SIP v2.9.3 (Versão Portátil / Portable)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.9.3/Vortex-SIP-Pro-2.9.3.exe)** *(Execução direta sem necessidade de instalar)*
 
 ### 📱 Android
 * 📲 **[Baixar Vortex SIP Mobile (APK v2.7.9)](https://github.com/JPHardtec/vortex-sip/releases/download/v2.7.9/Vortex-SIP-Mobile-v2.7.9.apk)**
@@ -59,7 +59,13 @@ Baixe as versões oficiais mais recentes do **Vortex SIP**:
 
 ## 📋 Histórico Recente de Versões (Changelog)
 
-### v2.9.2 (Atual)
+### v2.9.3 (Atual)
+* **Correção na Captura de Chamadas (`*8`) entre Mobile e Desktop**:
+  - O motor nativo do Desktop (`poc-pjsua2`) agora responde `180 Ringing` (`PJSIP_SC_RINGING`) imediatamente ao receber chamadas, permitindo que o PBX (FreeSWITCH/FusionPBX) reconheça o ramal como tocando para captura por `*8` a partir de outros ramais (como o Vortex SIP Mobile).
+* **Verificação Automática de Atualizações na Abertura**:
+  - O aplicativo verifica silenciosamente por novas versões no GitHub 4 segundos após abrir (e a cada 6 horas em segundo plano), exibindo o aviso de atualização apenas quando há uma nova versão disponível.
+
+### v2.9.2
 * **Correção do Botão Mudo (Mute Real do Microfone)**:
   - Corrigido o comportamento do botão **Mudo** no motor nativo PJSIP (`addon.cpp`): agora ele silencia exclusivamente o seu microfone (`cap.stopTransmit(audio)`), mantendo o áudio da outra pessoa funcionando normalmente nos seus fones/alto-falante.
 
